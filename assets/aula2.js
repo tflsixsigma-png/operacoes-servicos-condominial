@@ -118,24 +118,24 @@
         var bar = row.querySelector('.bar');
         var scale = maxLen > 0 ? 100 / maxLen : 0;
         bar.innerHTML = '<span class="w" style="width:' + (wH * scale) + '%"></span><span class="q" style="width:' + (qH * scale) + '%"></span>';
-        bar.setAttribute('aria-label', 'Trabalho ' + fmt(wH, 1) + ' h, espera ' + fmt(qH, 0) + ' h');
+        bar.setAttribute('aria-label', 'Trabalhando ' + fmt(wH, 1) + ' h, parado ' + fmt(qH, 0) + ' h');
         row.classList.toggle('max', i === T.maxI);
       });
       var note = document.getElementById('flow-note');
-      if (T.leadH <= 0) { note.textContent = 'Preencha as etapas com o tempo de trabalho e a espera até a etapa seguinte.'; return; }
+      if (T.leadH <= 0) { note.textContent = 'Preencha cada etapa com o tempo trabalhando e o tempo parado até a etapa seguinte começar.'; return; }
       var maxS = T.maxI >= 0 ? steps[T.maxI] : null;
-      note.innerHTML = 'De cada 100 horas do pedido à solução, <strong>' + fmt(T.pce * 100, 1) + '</strong> são de trabalho e o resto é espera. ' +
-        (maxS ? 'A maior espera está depois de <strong>' + esc(maxS.t || 'etapa ' + (T.maxI + 1)) + '</strong> (' + fmt(+maxS.q, 0) + ' h). Comece por ela.' : '');
+      note.innerHTML = 'Em <strong>' + fmt(T.pce * 100, 1) + '%</strong> do tempo total alguém está trabalhando no pedido; no resto, ele está parado. ' +
+        (maxS ? 'Onde ele fica mais tempo parado: depois de <strong>' + esc(maxS.t || 'etapa ' + (T.maxI + 1)) + '</strong> (' + fmt(+maxS.q, 0) + ' h). Comece por aí.' : '');
     }
 
     function renderFlow() {
-      var html = '<div class="frow head"><span>#</span><span>Etapa</span><span>Trabalho (min)</span><span>Espera até a próxima (h)</span><span>Trabalho × espera</span><span></span></div>';
+      var html = '<div class="frow head"><span>#</span><span>Etapa<small>quem faz o quê</small></span><span>Trabalhando<small>minutos em que alguém faz algo no pedido</small></span><span>Parado depois<small>horas até a próxima etapa começar</small></span><span>Onde vai o tempo</span><span></span></div>';
       steps.forEach(function (s, i) {
         html += '<div class="frow" data-i="' + i + '">' +
           '<span class="n">' + (i + 1) + '</span>' +
           '<input class="t" type="text" id="st-' + i + '" aria-label="Etapa ' + (i + 1) + '" value="' + esc(s.t) + '" placeholder="Quem faz o quê">' +
-          '<span class="wk"><input type="number" min="0" step="1" id="sw-' + i + '" aria-label="Trabalho em minutos, etapa ' + (i + 1) + '" value="' + esc(s.w) + '"></span>' +
-          '<span class="wt"><input type="number" min="0" step="1" id="sq-' + i + '" aria-label="Espera em horas, etapa ' + (i + 1) + '" value="' + esc(s.q) + '"></span>' +
+          '<span class="wk"><input type="number" min="0" step="1" id="sw-' + i + '" aria-label="Tempo trabalhando, em minutos, etapa ' + (i + 1) + '" value="' + esc(s.w) + '"></span>' +
+          '<span class="wt"><input type="number" min="0" step="1" id="sq-' + i + '" aria-label="Tempo parado depois desta etapa, em horas, etapa ' + (i + 1) + '" value="' + esc(s.q) + '"></span>' +
           '<span class="bar" role="img"></span>' +
           '<button type="button" class="del" aria-label="Remover etapa ' + (i + 1) + '" data-del="' + i + '">×</button>' +
           '</div>';
@@ -211,9 +211,9 @@
       L.push('Processo: ' + (d.nome || '—'));
       L.push('Cliente e o que ele considera valor: ' + (d.valor || '—'));
       L.push('');
-      L.push('ESTADO ATUAL (etapa · trabalho em min · espera em h)');
+      L.push('ESTADO ATUAL (etapa · tempo trabalhando em min · tempo parado depois, em h)');
       steps.forEach(function (s, i) { L.push((i + 1) + '. ' + (s.t || '—') + ' · ' + (+s.w || 0) + ' min · ' + (+s.q || 0) + ' h'); });
-      L.push('Tempo total: ' + document.getElementById('f-lead').textContent + ' · trabalho: ' + document.getElementById('f-work').textContent + ' · eficiência do fluxo: ' + document.getElementById('f-pce').textContent);
+      L.push('Tempo total: ' + document.getElementById('f-lead').textContent + ' · trabalhando: ' + document.getElementById('f-work').textContent + ' · eficiência do fluxo: ' + document.getElementById('f-pce').textContent);
       L.push('');
       L.push('Desperdícios encontrados: ' + (d.desp.length ? d.desp.join(', ') : '—'));
       L.push('');

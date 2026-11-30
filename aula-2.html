@@ -40,7 +40,7 @@
       <li><a href="#principios">Lean em serviços: cinco princípios</a></li>
       <li><a href="#desperdicios">Os oito desperdícios no condomínio</a></li>
       <li><a href="#caca">Atividade 1 · Caça ao desperdício</a></li>
-      <li><a href="#fluxo">Medir o fluxo: trabalho × espera</a></li>
+      <li><a href="#fluxo">Medir o fluxo: trabalhando × parado</a></li>
       <li><a href="#ferramentas">Ferramentas para o estado futuro</a></li>
       <li><a href="#caso">Atividade 2 · Vista Serrana, parte 2</a></li>
       <li><a href="#processo">Atividade 3 · Meu processo</a></li>
@@ -56,7 +56,7 @@
     <h2>Na Aula 1 achamos o elo fraco. Hoje mexemos no <em>processo</em> por trás dele.</h2>
     <ol class="seq">
       <li><div><h3>O elo 1 é feito de processos</h3><p>Qualidade interna do serviço é, em boa parte, o processo que deixa — ou não deixa — o porteiro e o gerente de carteira entregarem. Processo ruim gasta gente boa.</p></div></li>
-      <li><div><h3>O elo 4 é medido em tempo</h3><p>O "custo de acesso" do cliente cresce a cada dia de espera e a cada mensagem que ele precisa mandar. Lean ataca exatamente isso.</p></div></li>
+      <li><div><h3>O elo 4 é medido em tempo</h3><p>O “custo de acesso” — o quanto o cliente precisa correr atrás para ser atendido — cresce a cada dia parado e a cada mensagem que ele precisa mandar. Lean ataca exatamente isso.</p></div></li>
       <li><div><h3>VCAP continua valendo</h3><p>Um mutirão de melhoria muda P. Uma rotina de melhoria que a equipe conduz sozinha muda C. A diferença decide se o ganho dura.</p></div></li>
     </ol>
     <div class="think">
@@ -153,15 +153,20 @@
   <div class="wrap">
     <span class="eyebrow">05 · Medir o fluxo</span>
     <h2>Quanto do tempo é trabalho? Quase <em>nada</em>.</h2>
-    <p class="lede narrow">Para cada etapa, anote quanto tempo alguém de fato trabalha no pedido e quanto tempo ele fica parado até a etapa seguinte. A razão entre trabalho e tempo total é a <strong>eficiência do fluxo</strong>. Em serviços administrativos, valores de um dígito são comuns.</p>
-    <p class="narrow">A calculadora abre com o caso da aula. Edite à vontade ou comece o seu processo.</p>
+    <p class="lede narrow">Todo pedido passa o tempo em dois estados: alguém está trabalhando nele, ou ele está parado esperando a próxima pessoa. Medir os dois mostra onde o tempo realmente vai.</p>
+    <div class="howto">
+      <div><b>Tempo trabalhando</b><p>Os minutos em que alguém está de fato fazendo algo no pedido.</p><p class="ex">Ex.: o zelador leva 20 min para verificar o portão e fotografar.</p></div>
+      <div><b>Tempo parado depois</b><p>As horas em que o pedido fica esperando até a próxima etapa começar.</p><p class="ex">Ex.: a foto fica 6 h no WhatsApp até a síndica ver.</p></div>
+      <div><b>Eficiência do fluxo</b><p>A parte do tempo total em que alguém está trabalhando no pedido. Em serviços administrativos, costuma ficar abaixo de 10%.</p></div>
+    </div>
+    <p class="narrow" style="margin-top:20px">A calculadora abre com o caso da aula. Edite à vontade ou comece o seu processo.</p>
 
     <div class="flow-figs" aria-live="polite">
-      <div><b id="f-lead">—</b><span>do pedido à solução</span></div>
-      <div><b id="f-work">—</b><span>de trabalho de fato</span></div>
-      <div><b id="f-pce" class="hl">—</b><span>eficiência do fluxo (trabalho ÷ tempo total)</span></div>
+      <div><b id="f-lead">—</b><span>tempo total, do pedido à solução</span></div>
+      <div><b id="f-work">—</b><span>trabalhando, somando todas as etapas</span></div>
+      <div><b id="f-pce" class="hl">—</b><span>eficiência do fluxo: tempo trabalhando ÷ tempo total</span></div>
     </div>
-    <div class="flow-legend"><span><i class="k-work"></i>Trabalho</span><span><i class="k-wait"></i>Espera até a próxima etapa</span><span>Contorno amarelo: maior espera</span></div>
+    <div class="flow-legend"><span><i class="k-work"></i>Trabalhando</span><span><i class="k-wait"></i>Parado, esperando a próxima etapa</span><span>Contorno amarelo: onde o pedido fica mais tempo parado</span></div>
 
     <div class="table-wrap" style="min-width:0"><div class="flow" id="flow"></div></div>
     <p class="flow-note" id="flow-note" aria-live="polite"></p>
@@ -170,7 +175,7 @@
       <button class="btn" type="button" id="flow-case">Carregar o caso</button>
       <button class="btn btn-primary" type="button" id="flow-mine">Começar o meu processo</button>
     </div>
-    <p class="note" style="margin-top:12px">Tempo total = soma do trabalho + soma das esperas, em horas corridas. O que você digitar fica salvo neste navegador.</p>
+    <p class="note" style="margin-top:12px">Tempo total = tempo trabalhando + tempo parado, em horas corridas (noites e fins de semana contam). O que você digitar fica salvo neste navegador.</p>
   </div>
 </section>
 
@@ -218,9 +223,9 @@
       <li><div>
         <span class="qc">Eficiência do fluxo · <a href="#fluxo">seção 05</a></span>
         <h3>Onde estão os 15 dias?</h3>
-        <p class="how">Na calculadora, clique em “Carregar o caso”. Encontre as duas maiores esperas e some as horas delas.</p>
+        <p class="how">Na calculadora, clique em “Carregar o caso”. Encontre as duas etapas depois das quais o pedido fica mais tempo parado e some essas horas.</p>
         <details class="hint"><summary>Dica</summary><div class="hint-body">
-          <p>A barra vermelha de cada etapa é a espera. A maior vem com contorno amarelo. Compare a soma das duas maiores com o tempo total no alto da calculadora: é mais ou menos da metade?</p>
+          <p>Em cada barra, a parte vermelha é o tempo parado. A maior vem com contorno amarelo. Compare a soma das duas maiores com o tempo total no alto da calculadora: é mais ou menos da metade?</p>
         </div></details>
       </div></li>
       <li><div>
@@ -269,18 +274,18 @@
     <p class="lede narrow">O mesmo raciocínio do caso, agora com o processo que você trouxe.</p>
     <div class="brief">
       <div><span class="k">Conceitos</span><p>Fluxo (<a href="#fluxo">05</a>), desperdícios (<a href="#desperdicios">03</a>), cinco porquês e ferramentas (<a href="#ferramentas">06</a>)</p></div>
-      <div><span class="k">Como fazer</span><ol><li>Na <a href="#fluxo">calculadora</a>, clique em “Começar o meu processo” e lance as etapas.</li><li>Ache a maior espera e pergunte por quê.</li><li>Preencha o redesenho abaixo.</li></ol></div>
+      <div><span class="k">Como fazer</span><ol><li>Na <a href="#fluxo">calculadora</a>, clique em “Começar o meu processo” e lance as etapas.</li><li>Veja onde o pedido fica mais tempo parado e pergunte por quê.</li><li>Preencha o redesenho abaixo.</li></ol></div>
       <div><span class="k">Entrega</span><p>Parte 3 do trabalho final. O .txt exportado já traz as etapas e os números da calculadora.</p></div>
     </div>
     <details class="hint"><summary>Dica: não sabe os tempos exatos?</summary><div class="hint-body">
-      <p>Use estimativas honestas e diga isso no trabalho. O que importa é a ordem de grandeza: minutos de trabalho contra horas ou dias de espera.</p>
+      <p>Use estimativas honestas e diga isso no trabalho. O que importa é a ordem de grandeza: minutos trabalhando contra horas ou dias parado.</p>
     </div></details>
 
     <form id="processo-form" autocomplete="off" onsubmit="return false">
       <div class="form-grid">
         <div class="field"><label class="lbl" for="p-nome">Processo<small>Do pedido a quê? Ex.: "da solicitação de segunda via ao boleto correto na mão do morador".</small></label><input type="text" id="p-nome" name="nome"></div>
         <div class="field"><label class="lbl" for="p-valor">Cliente e valor<small>Quem recebe o resultado e o que ele considera valor.</small></label><textarea id="p-valor" name="valor"></textarea></div>
-        <div class="field"><span class="lbl">Desperdícios encontrados<small>Marque os que aparecem no estado atual.</small></span><div class="checks" id="p-waste"></div></div>
+        <div class="field"><span class="lbl">Desperdícios encontrados<small>Marque os que aparecem no processo como ele é hoje.</small></span><div class="checks" id="p-waste"></div></div>
         <div class="field"><label class="lbl" for="p-prob">Problema para os 5 porquês<small>O sintoma principal, em uma frase.</small></label><input type="text" id="p-prob" name="prob"></div>
         <div class="field"><label class="lbl" for="p-pq1">Por quê?<small>Cada resposta vira a pergunta seguinte. Pare quando chegar a uma causa que você possa mudar.</small></label>
           <div style="display:grid;gap:8px">
@@ -291,7 +296,7 @@
             <input type="text" id="p-pq5" name="pq5" aria-label="Por quê 5" placeholder="5.">
           </div>
         </div>
-        <div class="field"><label class="lbl" for="p-futuro">Estado futuro<small>As etapas do processo redesenhado e o tempo total esperado.</small></label><textarea id="p-futuro" name="futuro" style="min-height:110px"></textarea></div>
+        <div class="field"><label class="lbl" for="p-futuro">Estado futuro<small>Como o processo vai funcionar depois da melhoria: as etapas e o tempo total que você espera.</small></label><textarea id="p-futuro" name="futuro" style="min-height:110px"></textarea></div>
         <div class="field"><label class="lbl" for="p-ferr">Ferramenta Lean principal</label>
           <select id="p-ferr" name="ferr"><option value="">Escolha</option><option>5S</option><option>Trabalho padronizado</option><option>Gestão visual</option><option>Poka-yoke</option><option>Puxar e alçada</option><option>Kaizen e 5 porquês</option></select></div>
         <div class="field"><label class="lbl" for="p-elo">Elo da Cadeia Serviço-Lucro<small>Qual elo da Aula 1 este redesenho melhora?</small></label>
@@ -319,7 +324,7 @@
     <ol class="seq">
       <li><div><h3>Diagnóstico da Cadeia Serviço-Lucro</h3><p>Os sete elos com estado e evidência; o primeiro elo que não é claramente forte. <a href="aula-1.html#carteira">Aula 1, Atividade 3</a>.</p></div></li>
       <li><div><h3>Triagem VCAP de uma decisão</h3><p>Uma decisão para esse elo, passada pelas cinco perguntas de governança. <a href="aula-1.html#vcap">Aula 1</a>.</p></div></li>
-      <li><div><h3>Melhoria de processo com Lean</h3><p>Estado atual medido, desperdícios, cinco porquês, estado futuro e indicador — ligado ao elo diagnosticado. <a href="#processo">Atividade 3 acima</a>.</p></div></li>
+      <li><div><h3>Melhoria de processo com Lean</h3><p>O processo como é hoje, medido na calculadora; os desperdícios; os cinco porquês; como ele vai funcionar depois da melhoria; e o indicador — tudo ligado ao elo diagnosticado. <a href="#processo">Atividade 3 acima</a>.</p></div></li>
     </ol>
     <h3 style="margin-top:40px">Leituras de apoio</h3>
     <ol class="seq">

@@ -272,7 +272,7 @@ footer p { color: var(--ink-2); margin: 4px 0; }
 .k-work { background: var(--accent); }
 .k-wait { background: var(--bad); opacity: .85; }
 .flow { margin: 20px 0 0; border-top: 1px solid var(--line); }
-.frow { display: grid; grid-template-columns: 34px minmax(0, 2.2fr) 84px 84px minmax(0, 3fr) 40px; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.frow { display: grid; grid-template-columns: 34px minmax(0, 2.2fr) 124px 124px minmax(0, 3fr) 40px; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .frow.head { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--ink); }
 .frow .n { font: 800 20px 'Inter Tight', sans-serif; color: var(--accent); }
 .frow input { padding: 8px 8px; font-size: 15px; }
@@ -289,8 +289,8 @@ footer p { color: var(--ink-2); margin: 4px 0; }
   .frow { grid-template-columns: 28px minmax(0, 1fr) 40px; grid-template-areas: "n t d" ". w w" ". q q" ". b b"; }
   .frow .n { grid-area: n; } .frow .t { grid-area: t; } .frow .wk { grid-area: w; } .frow .wt { grid-area: q; } .frow .bar { grid-area: b; } .frow .del { grid-area: d; }
   .frow .wk, .frow .wt { display: grid; grid-template-columns: 1fr 96px; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); }
-  .frow .wk::before { content: "Trabalho (min)"; white-space: nowrap; }
-  .frow .wt::before { content: "Espera (h)"; white-space: nowrap; }
+  .frow .wk::before { content: "Trabalhando (min)"; white-space: nowrap; }
+  .frow .wt::before { content: "Parado depois (h)"; white-space: nowrap; }
   .frow.head { display: none; }
 }
 .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(14em, 1fr)); gap: 8px 20px; }
@@ -322,3 +322,11 @@ details.hint .hint-body p, details.hint .hint-body li { margin: 0 0 6px; color: 
 details.hint .hint-body p:last-child { margin-bottom: 0; }
 details.hint .hint-body ul { margin: 0; padding-left: 18px; }
 @media print { details.hint .hint-body { display: block; } }
+
+.frow.head { align-items: end; }
+.frow.head small { display: block; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 13px; line-height: 1.3; color: var(--ink-2); margin-top: 4px; }
+.howto { display: grid; grid-template-columns: repeat(auto-fit, minmax(15em, 1fr)); gap: 0 32px; margin: 24px 0 0; }
+.howto > div { border-top: 1px solid var(--line); padding: 14px 0; min-width: 0; }
+.howto b { display: block; color: var(--ink); font-size: 18px; margin-bottom: 4px; }
+.howto p { margin: 0; font-size: 16px; color: var(--ink-2); }
+.howto .ex { color: var(--ink); margin-top: 6px; }
