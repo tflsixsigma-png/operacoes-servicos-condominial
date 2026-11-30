@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 1 · Pessoas no centro</title>
+<meta name="description" content="Aula 1 de Gestão de Operações e Serviços — Cadeia Serviço-Lucro e VCAP como governança na administração de condomínios.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="index.html">Operações <span>&amp;</span> Serviços</a>
+    <nav aria-label="Seções da aula">
+      <a class="hide-sm" href="#cadeia">Cadeia</a>
+      <a class="hide-sm" href="#vcap">VCAP</a>
+      <a class="hide-sm" href="#caso">Caso</a>
+      <a href="#carteira">Minha carteira</a>
+      <button class="theme-btn" type="button">Tema claro</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Aula 1 · 01/12/2026 · ao vivo · 3h</span>
+    <h1>O condomínio é atendido por <em>pessoas</em>. O resto é consequência.</h1>
+    <p class="lede">Hoje vamos olhar a administradora como uma cadeia que começa em quem atende e termina no lucro — e usar uma regra simples para governar as decisões que mexem nessa cadeia.</p>
+    <div class="hero-meta">
+      <div><b>2 níveis</b><span>a administradora e cada condomínio</span></div>
+      <div><b>7 elos</b><span>Cadeia Serviço-Lucro</span></div>
+      <div><b>V = C × (A + P)</b><span>a regra de governança</span></div>
+    </div>
+    <ol class="toc" aria-label="Roteiro da aula">
+      <li><a href="#ponte">Ponte com o que você leu no EAD</a></li>
+      <li><a href="#niveis">Dois níveis de operação</a></li>
+      <li><a href="#cadeia">A Cadeia Serviço-Lucro</a></li>
+      <li><a href="#vcap">VCAP: governança das decisões</a></li>
+      <li><a href="#triagem">Atividade 1 · Triagem VCAP</a></li>
+      <li><a href="#caso">Atividade 2 · Caso Residencial Vista Serrana</a></li>
+      <li><a href="#carteira">Atividade 3 · Minha carteira</a></li>
+      <li><a href="#fechamento">Trabalho final e preparação da Aula 2</a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 1. PONTE EAD -->
+<section id="ponte">
+  <div class="wrap">
+    <span class="eyebrow">01 · Ponte com o EAD</span>
+    <h2>Você já leu a teoria. Hoje ela ganha <em>CNPJ e endereço</em>.</h2>
+    <p class="lede">Os três módulos do Atlas trazem a base. Abaixo, onde cada conceito reaparece na vida de uma administradora.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Você leu no EAD</th><th>Na administradora de condomínios</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Prioridades competitivas</strong> — custo, qualidade, tempo, flexibilidade</td><td>A empresa compete por taxa baixa, por resposta rápida ou por tranquilidade do síndico? Não dá para ser campeã nos quatro.</td></tr>
+          <tr><td><strong>Qualificadores × ganhadores de pedido</strong></td><td>Prestar contas em dia e boleto correto <em>qualificam</em>. O que <em>ganha</em> a renovação na assembleia?</td></tr>
+          <tr><td><strong>Matriz de contato: front, híbrido e back office</strong></td><td>Gerente de carteira e portaria são front office. Financeiro, cobrança e folha são back office — e podem ser compartilhados entre 100 condomínios, como no caso dos dois hotéis.</td></tr>
+          <tr><td><strong>Características dos serviços</strong> — simultaneidade, perecibilidade, variabilidade</td><td>A ronda de hoje não se estoca. Cada síndico e cada morador introduz variabilidade no serviço.</td></tr>
+          <tr><td><strong>Custos da qualidade</strong> — prevenção, avaliação, falhas internas e externas</td><td>A falha externa mais cara de uma administradora tem nome: perder o contrato em assembleia.</td></tr>
+          <tr><td><strong>Capacidade e filas</strong> (população finita)</td><td>A carteira é finita e conhecida. A fila de chamados é planejável — se alguém estiver contando.</td></tr>
+          <tr><td><strong>Riscos da terceirização</strong></td><td>Portaria e limpeza terceirizadas: menos controle direto, menos contato com o morador, mesma cobrança sobre a administradora.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="think">
+      <span class="eyebrow">Pare e pense</span>
+      <p>De tudo o que você leu no EAD, qual conceito mais descreve um problema que você viveu esta semana?</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. DOIS NÍVEIS -->
+<section id="niveis">
+  <div class="wrap">
+    <span class="eyebrow">02 · Dois níveis</span>
+    <h2>Duas operações, <em>uma reputação</em>.</h2>
+    <p class="lede narrow">A administradora gere a própria operação e, por consequência, a operação de cada condomínio. Um problema num nível aparece no outro.</p>
+    <ol class="seq">
+      <li>
+        <div>
+          <h3>A operação da administradora</h3>
+          <p>Captar e reter condomínios, dimensionar carteiras, pagar e receber, gerir a folha própria e a dos prestadores, negociar com fornecedores, comunicar. Precisa dar lucro. <strong>O cliente é o condomínio</strong> — representado pelo síndico e decidido em assembleia.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>A operação de cada condomínio</h3>
+          <p>Portaria, limpeza, zeladoria, manutenção, elevadores, piscina, segurança, áreas comuns, regras e caixa. <strong>O cliente é o morador</strong> — que paga a taxa, vive o serviço todos os dias e vota.</p>
+        </div>
+      </li>
+    </ol>
+    <p class="quote">Quem assina o contrato não é quem usa o serviço todos os dias. Os dois votam.</p>
+  </div>
+</section>
+
+<!-- 3. CADEIA SERVIÇO-LUCRO -->
+<section id="cadeia">
+  <div class="wrap">
+    <span class="eyebrow">03 · Cadeia Serviço-Lucro</span>
+    <h2>O lucro começa <em>na guarita</em>.</h2>
+    <p class="lede narrow">A Cadeia Serviço-Lucro liga sete elos: o que a empresa oferece a quem atende determina quem fica e quanto aprende, que determina o valor que o cliente recebe, que determina se ele fica — e é isso que gera receita.</p>
+    <p class="narrow">Clique em cada elo e alterne entre os dois níveis.</p>
+
+    <div class="chain-levels" role="group" aria-label="Nível de análise">
+      <button type="button" data-level="adm" aria-pressed="true">Administradora</button>
+      <button type="button" data-level="cond" aria-pressed="false">Condomínio</button>
+    </div>
+
+    <ol class="chain" id="spc-chain" role="tablist" aria-label="Elos da Cadeia Serviço-Lucro"></ol>
+    <div class="chain-group" aria-hidden="true"><span>Dentro de casa: pessoas</span><span>Valor</span><span>Fora de casa: cliente e resultado</span></div>
+    <div class="chain-detail" id="spc-detail" aria-live="polite"></div>
+
+    <p class="quote">A liderança aparece em toda a cadeia: é ela que decide se o elo 1 é investimento ou custo.<cite>Leitura a partir de Heskett et al. (1994)</cite></p>
+
+    <h3>O ciclo que todo mundo conhece</h3>
+    <ol class="seq">
+      <li><div><h3>Corta-se no elo 1</h3><p>Margem apertada, contrato de portaria renegociado para baixo, treinamento suspenso.</p></div></li>
+      <li><div><h3>O elo 3 cede</h3><p>Porteiros trocam a cada dois meses. Ninguém conhece os moradores. Encomenda some.</p></div></li>
+      <li><div><h3>O elo 5 explode no grupo</h3><p>Reclamações no WhatsApp, síndico pressionado, gerente de carteira apagando incêndio.</p></div></li>
+      <li><div><h3>O elo 6 vai a votação</h3><p>Assembleia, concorrente com taxa menor, contrato perdido. E a margem que se queria proteger some inteira.</p></div></li>
+    </ol>
+    <div class="think">
+      <span class="eyebrow">Pare e pense</span>
+      <p>Na sua carteira, qual condomínio está hoje no passo 2 desse ciclo — e ninguém percebeu ainda?</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. VCAP -->
+<section id="vcap">
+  <div class="wrap">
+    <span class="eyebrow">04 · VCAP como governança</span>
+    <h2>Comprar um sistema não deixa a empresa <em>melhor</em>.</h2>
+    <p class="lede narrow">A cadeia diz <em>onde</em> agir. A regra VCAP diz <em>o que</em> cada decisão realmente muda — antes de alguém prometer resultado.</p>
+
+    <p class="formula" aria-label="V igual a C vezes A mais P">V = <span class="c">C</span> × (A + P)</p>
+    <div class="formula-legend">
+      <div><b>A</b><strong>Ativos.</strong> O que a empresa passa a ter: sistema de gestão, aplicativo do condômino, portaria remota, câmeras. Soma — e se compra.</div>
+      <div><b>P</b><strong>Processos.</strong> Como o trabalho flui: abertura e fechamento de chamado, prestação de contas, ronda, reserva de salão. Soma — e também se compra ou copia.</div>
+      <div><b>C</b><strong>Capacidade.</strong> Quanto a organização é boa em <em>melhorar</em> seus processos. Não soma: multiplica tudo o mais. Não se compra pronta.</div>
+    </div>
+    <p class="note">Lima, T. F. (2026). <em>Excelência operacional: da estratégia à execução</em>, cap. 1. Atena Editora (acesso aberto).</p>
+
+    <p class="quote">O erro que destrói o business case: pagar por A e contabilizar o benefício como se C tivesse mudado.</p>
+
+    <h3>Cinco perguntas antes de aprovar qualquer decisão</h3>
+    <p class="narrow">Esta é a governança. Serve para portaria remota, aplicativo, troca de fornecedor, nova estrutura de carteira — e para os pedidos que vão chegar com "inteligência artificial" no nome.</p>
+    <ol class="seq">
+      <li><div><h3>Que termo isso move?</h3><p>Só A · A e P · A, P e C · honestamente, nenhum ainda. Treinar as pessoas para operar o sistema novo faz parte de entregar o ativo — não é C.</p></div></li>
+      <li><div><h3>Se alegamos C: tire a ferramenta da frase.</h3><p>"O que a empresa saberá fazer depois, que não dependa deste sistema?" Se a frase perde o sentido sem a ferramenta, não é C.</p></div></li>
+      <li><div><h3>Que elo da cadeia isso move — e como vamos saber?</h3><p>Uma decisão sem elo e sem indicador é uma aposta. Nomeie o elo e o número que deve mudar em 90 dias.</p></div></li>
+      <li><div><h3>É a fonte única ou mais uma cópia?</h3><p>Se o aplicativo novo convive com o WhatsApp do zelador e com a planilha do gerente, você ganhou mais um lugar para conferir — não um processo novo.</p></div></li>
+      <li><div><h3>Quem deveria usar, usa?</h3><p>Licenças e logins não são adoção. De quem deveria trabalhar dentro do sistema, quantos de fato trabalham — e como sabemos?</p></div></li>
+    </ol>
+    <div class="think">
+      <span class="eyebrow">Pare e pense</span>
+      <p>Qual foi a última ferramenta que a empresa comprou? Que termo ela moveu de verdade — e que elo da cadeia melhorou por causa dela?</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. TRIAGEM -->
+<section id="triagem">
+  <div class="wrap">
+    <span class="eyebrow">05 · Atividade 1 · Individual</span>
+    <h2>Triagem <em>VCAP</em>.</h2>
+    <p class="lede narrow">Seis decisões comuns em administradoras. Para cada uma, escolha o termo que ela move. Depois de responder, abre-se uma leitura para discutirmos — não é gabarito; o contexto da sua empresa pode mudar a resposta.</p>
+
+    <ol class="triage">
+      <li>
+        <h3>Contratar portaria remota para 12 condomínios pequenos da carteira.</h3>
+        <div class="opts"><button type="button">Só A</button><button type="button">A e P</button><button type="button">A, P e C</button><button type="button">Nenhum ainda</button></div>
+        <div class="reveal" hidden>
+          <p><span class="tag">Leitura</span>Provavelmente <strong>A e P</strong>: a empresa passa a ter um ativo e o fluxo de acesso muda. Elo afetado: valor externo (custo cai) — e, com risco, satisfação do morador (some o porteiro que conhece todo mundo).</p>
+          <p>Pergunta de governança: qual indicador de satisfação vamos acompanhar para saber se a economia não está sendo paga em lealdade?</p>
+        </div>
+      </li>
+      <li>
+        <h3>Implantar um aplicativo do condômino para reservas e comunicados.</h3>
+        <div class="opts"><button type="button">Só A</button><button type="button">A e P</button><button type="button">A, P e C</button><button type="button">Nenhum ainda</button></div>
+        <div class="reveal" hidden>
+          <p><span class="tag">Leitura</span><strong>Só A</strong>, a menos que o canal antigo seja desligado. Se a reserva continua sendo feita também pelo WhatsApp do zelador e pelo caderno da portaria, o aplicativo é mais uma cópia (pergunta 4).</p>
+          <p>Vira <strong>A e P</strong> no dia em que houver uma única fonte e alguém responsável por ela.</p>
+        </div>
+      </li>
+      <li>
+        <h3>Treinar todos os zeladores para operar o novo sistema de chamados.</h3>
+        <div class="opts"><button type="button">Só A</button><button type="button">A e P</button><button type="button">A, P e C</button><button type="button">Nenhum ainda</button></div>
+        <div class="reveal" hidden>
+          <p><span class="tag">Leitura</span>Faz parte de entregar o <strong>ativo</strong>. Necessário, mas não é C: se o sistema fosse desligado amanhã, a empresa não estaria melhor em melhorar nada.</p>
+          <p>Elo afetado: qualidade interna (ferramenta e informação para quem atende).</p>
+        </div>
+      </li>
+      <li>
+        <h3>Toda segunda, 30 minutos: os gerentes de carteira olham as cinco reclamações que mais se repetiram, escolhem uma e testam uma correção na semana.</h3>
+        <div class="opts"><button type="button">Só A</button><button type="button">A e P</button><button type="button">A, P e C</button><button type="button">Nenhum ainda</button></div>
+        <div class="reveal" hidden>
+          <p><span class="tag">Leitura</span>Candidata real a <strong>C</strong> — sem comprar nada. Passa no teste da pergunta 2: tire qualquer ferramenta da frase e ela continua dizendo algo. A empresa fica melhor em melhorar.</p>
+          <p>Observe: é o tipo de decisão que nenhum fornecedor vende e que raramente entra no orçamento. É o tema da Aula 2.</p>
+        </div>
+      </li>
+      <li>
+        <h3>Trocar a empresa de limpeza terceirizada por outra 12% mais barata.</h3>
+        <div class="opts"><button type="button">Só A</button><button type="button">A e P</button><button type="button">A, P e C</button><button type="button">Nenhum ainda</button></div>
+        <div class="reveal" hidden>
+          <p><span class="tag">Leitura</span><strong>Nenhum ainda</strong>. É uma decisão de custo: nenhum termo de V cresce por si. O efeito depende dos elos 1 a 3 da nova contratada — seleção, treinamento, rotatividade — que quase nunca estão no contrato.</p>
+          <p>Pergunta de governança: o que vamos exigir e medir no elo 3 do novo fornecedor?</p>
+        </div>
+      </li>
+      <li>
+        <h3>Padronizar o checklist de ronda e vistoria das áreas comuns, com registro em foto.</h3>
+        <div class="opts"><button type="button">Só A</button><button type="button">A e P</button><button type="button">A, P e C</button><button type="button">Nenhum ainda</button></div>
+        <div class="reveal" hidden>
+          <p><span class="tag">Leitura</span>Essencialmente <strong>P</strong> (com um pequeno A, se houver aplicativo). O fluxo muda e a variabilidade cai. Elos: qualidade interna e valor externo.</p>
+          <p>Vira semente de C se os registros forem usados para descobrir o que mais quebra — e corrigir a causa.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 6. CASO -->
+<section id="caso">
+  <div class="wrap">
+    <span class="eyebrow">06 · Atividade 2 · Trios</span>
+    <h2>Residencial Vista Serrana: <em>45 dias</em> para a assembleia.</h2>
+    <p class="note">Caso fictício, criado para fins didáticos. Empresas, pessoas e números são inventados; qualquer semelhança é coincidência.</p>
+
+    <div class="narrow">
+      <p>O Residencial Vista Serrana tem três torres e 216 unidades na Zona Oeste do Rio. É administrado há seis anos pela <strong>Âncora Gestão Condominial</strong>, que tem 94 condomínios na carteira. A portaria funciona 24h com seis porteiros de uma empresa terceirizada; limpeza e zeladoria são da própria folha do condomínio.</p>
+      <p>Desde junho, quatro dos seis porteiros foram trocados. Encomendas passaram a ser entregues no apartamento errado; duas sumiram. Um prestador entrou sem autorização na torre B. O grupo de WhatsApp dos moradores, com 300 participantes, virou o principal canal de reclamação — e de cobrança à síndica, Dona Célia, que está no segundo mandato.</p>
+      <p>Na Âncora, o condomínio é atendido por Rafael, gerente de carteira com 24 condomínios. Rafael recebe cerca de 40 mensagens por dia, a maioria por WhatsApp. A empresa tem um sistema de chamados, mas Rafael registra ali só o que vira serviço contratado; o resto fica na conversa. Rafael é o terceiro gerente do Vista Serrana em dois anos.</p>
+      <p>Há duas semanas, um morador da torre C — candidato a síndico — apresentou no grupo uma proposta de outra administradora: taxa 15% menor e portaria remota "com inteligência artificial". A renovação do contrato da Âncora entrou na pauta da assembleia de 45 dias.</p>
+      <p>A diretoria da Âncora quer responder com uma proposta de portaria remota própria, mais barata que a da concorrente.</p>
+    </div>
+
+    <h3 style="margin-top:40px">Anexo · Indicadores do Vista Serrana (jun–nov)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Indicador</th><th class="num">Jun</th><th class="num">Jul</th><th class="num">Ago</th><th class="num">Set</th><th class="num">Out</th><th class="num">Nov</th></tr></thead>
+        <tbody>
+          <tr><td>Trocas de porteiro no mês</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num hot">2</td><td class="num">0</td></tr>
+          <tr><td>Reclamações sobre portaria (registradas pela síndica)</td><td class="num">3</td><td class="num">5</td><td class="num">9</td><td class="num">8</td><td class="num hot">17</td><td class="num hot">21</td></tr>
+          <tr><td>Chamados registrados no sistema da Âncora</td><td class="num">6</td><td class="num">5</td><td class="num">7</td><td class="num">4</td><td class="num">6</td><td class="num">5</td></tr>
+          <tr><td>Mensagens da síndica ao gerente (WhatsApp)</td><td class="num">38</td><td class="num">45</td><td class="num">61</td><td class="num">70</td><td class="num hot">112</td><td class="num hot">134</td></tr>
+          <tr><td>Prazo médio até a 1ª resposta (horas)</td><td class="num">5</td><td class="num">6</td><td class="num">9</td><td class="num">11</td><td class="num hot">19</td><td class="num hot">22</td></tr>
+          <tr><td>Inadimplência (% das unidades)</td><td class="num">4,2</td><td class="num">4,0</td><td class="num">4,6</td><td class="num">5,1</td><td class="num">6,3</td><td class="num hot">7,4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Repare na linha dos chamados registrados: ela é quase plana enquanto todas as outras pioram. O que isso diz sobre o que a empresa consegue enxergar?</p>
+
+    <h3 style="margin-top:40px">Questões para o trio</h3>
+    <ol class="seq">
+      <li><div><h3>Onde a cadeia quebrou primeiro?</h3><p>Faça o diagnóstico nos dois níveis — no condomínio e na Âncora. Use a regra: o achado é o primeiro elo que não é claramente forte.</p></div></li>
+      <li><div><h3>Quem é o cliente?</h3><p>Dona Célia decide a pauta; os moradores votam; o candidato da torre C quer o lugar dela. O que cada um precisa ver nos próximos 45 dias?</p></div></li>
+      <li><div><h3>Faça a triagem VCAP da portaria remota.</h3><p>Responda as cinco perguntas. Ela resolve o elo que quebrou primeiro — ou apenas compete em preço com a concorrente?</p></div></li>
+      <li><div><h3>Proponha três ações para 45 dias.</h3><p>Para cada uma: o elo da cadeia, o termo VCAP e o indicador que você levaria à assembleia. Pelo menos uma deve atuar no nível da Âncora, não só do condomínio.</p></div></li>
+      <li><div><h3>Uma frase para a assembleia.</h3><p>O que a Âncora diria aos moradores que nenhuma concorrente com taxa menor consegue dizer?</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 7. MINHA CARTEIRA -->
+<section id="carteira">
+  <div class="wrap">
+    <span class="eyebrow">07 · Atividade 3 · Individual · base do trabalho final</span>
+    <h2>Agora é <em>a sua</em> carteira.</h2>
+    <p class="lede narrow">Escolha um condomínio real que você atende — ou a sua própria área dentro da empresa. Use dados anonimizados. O que você preencher fica salvo só neste navegador; exporte ao terminar.</p>
+
+    <form id="carteira-form" autocomplete="off" onsubmit="return false">
+      <div class="form-grid">
+        <div class="field">
+          <label class="lbl" for="alvo">Condomínio ou área<small>Use um apelido. Ex.: "Condomínio A, residencial, 3 torres".</small></label>
+          <input type="text" id="alvo" name="alvo">
+        </div>
+        <div class="field">
+          <label class="lbl" for="perfil">Perfil em uma linha<small>Porte, região, tipo, quem presta cada serviço (própria folha ou terceirizado).</small></label>
+          <input type="text" id="perfil" name="perfil">
+        </div>
+      </div>
+
+      <h3 style="margin-top:40px">Diagnóstico dos sete elos</h3>
+      <p class="narrow">Para cada elo: forte, frágil ou sem dado — e uma evidência. "Sem dado" é uma resposta válida e útil: mostra o que ninguém está medindo.</p>
+      <div class="form-grid" id="carteira-elos"></div>
+
+      <p class="finding" id="finding" aria-live="polite"></p>
+
+      <h3>Uma decisão, passada pela governança</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label class="lbl" for="decisao">Decisão que você proporia<small>Uma só, concreta. Quem faz o quê.</small></label>
+          <textarea id="decisao" name="decisao"></textarea>
+        </div>
+        <div class="field">
+          <label class="lbl" for="termo">Que termo ela move?</label>
+          <select id="termo" name="termo">
+            <option value="">Escolha</option>
+            <option>Só A — passamos a ter algo que não tínhamos</option>
+            <option>A e P — o fluxo do trabalho também muda</option>
+            <option>A, P e C — ficaremos melhores em melhorar</option>
+            <option>Honestamente, nenhum ainda</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="lbl" for="c">Se alegou C<small>O que a empresa saberá fazer depois, que não dependa de nenhuma ferramenta? Deixe em branco se não alegou.</small></label>
+          <textarea id="c" name="c"></textarea>
+        </div>
+        <div class="field">
+          <label class="lbl" for="elo">Que elo da cadeia ela move?</label>
+          <input type="text" id="elo" name="elo">
+        </div>
+        <div class="field">
+          <label class="lbl" for="ind">Indicador e meta em 90 dias<small>O número que deve mudar, de quanto para quanto.</small></label>
+          <input type="text" id="ind" name="ind">
+        </div>
+        <div class="field">
+          <label class="lbl" for="fonte">Fonte única ou mais uma cópia?<small>O que será desligado quando a decisão estiver em vigor?</small></label>
+          <input type="text" id="fonte" name="fonte">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="btn-export">Baixar .txt</button>
+        <button class="btn" type="button" id="btn-copy">Copiar texto</button>
+        <button class="btn" type="button" onclick="window.print()">Imprimir / PDF</button>
+        <button class="btn" type="button" id="btn-clear">Limpar</button>
+        <span class="saved" id="saved-msg" aria-live="polite"></span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- 8. FECHAMENTO -->
+<section id="fechamento">
+  <div class="wrap">
+    <span class="eyebrow">08 · Fechamento</span>
+    <h2>O que fica e o que vem <em>dia 08</em>.</h2>
+    <ol class="seq">
+      <li><div><h3>Trabalho final · individual · entrega no Atlas até 11/12</h3><p>Parte 1 é o que você começou agora: diagnóstico da Cadeia Serviço-Lucro e triagem VCAP de uma decisão. Parte 2 vem da Aula 2: um processo do seu dia a dia melhorado com Lean. Detalhes na <a href="index.html#trabalho">página da disciplina</a>.</p></div></li>
+      <li><div><h3>Preparação para a Aula 2</h3><p>Escolha um processo que irrita — você, o síndico ou o morador. Ex.: segunda via de boleto, reserva do salão, chamado de manutenção, mudança de morador. Anote: quantas etapas tem, quantas pessoas tocam nele, quanto tempo leva do pedido à solução.</p></div></li>
+      <li><div><h3>Leitura de apoio</h3><p>Heskett, J. L.; Jones, T. O.; Loveman, G. W.; Sasser, W. E.; Schlesinger, L. A. Putting the service-profit chain to work. <em>Harvard Business Review</em>, mar.–abr. 1994. · Lima, T. F. <em>Excelência operacional: da estratégia à execução</em>. Atena Editora, 2026, caps. 1 e 2.</p></div></li>
+    </ol>
+    <p class="quote">Um elo sem indicador é um elo que ninguém está gerenciando.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Gestão de Operações e Serviços</strong> · MBA em Gestão Condominial · IBMEC</p>
+    <p>Prof. Dr. Thiago Lima · Aula 1 de 2 · <a href="aula-2.html">Aula 2</a> · <a href="index.html">Página da disciplina</a></p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

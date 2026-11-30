@@ -1,0 +1,241 @@
+/* Aula 2 — Lean: desperdícios, calculadora de fluxo e "Meu processo" */
+(function () {
+  'use strict';
+
+  var store = {
+    get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  };
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmt(n, d) { return Number(n).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+
+  /* ---------- Os 8 desperdícios ---------- */
+  var WASTE = [
+    { t: 'Defeitos', o: 'Tudo o que precisa ser feito de novo ou corrigido. Em serviço, o defeito quase sempre gera um segundo trabalho invisível: atender a reclamação.',
+      adm: 'Boleto com valor errado, prestação de contas devolvida pelo conselho, folha do condomínio com encargo calculado errado. Cada um gera dezenas de segundas vias, e-mails e ligações.',
+      cond: 'Conserto que não resolve e o fornecedor volta; limpeza refeita porque o horário coincidiu com a mudança; encomenda entregue no apartamento errado.' },
+    { t: 'Superprodução', o: 'Fazer mais, antes ou para mais gente do que o necessário. É o desperdício que esconde os outros.',
+      adm: 'Relatório mensal de 30 páginas que o síndico não abre; circular enviada a toda a carteira quando afeta três condomínios.',
+      cond: 'Comunicado de obra da torre A para as 216 unidades; limpeza diária de área que ninguém usa durante a semana.' },
+    { t: 'Espera', o: 'Pessoas, documentos ou decisões parados aguardando a próxima etapa. Em serviços, costuma ser mais de 90% do tempo total.',
+      adm: 'Orçamento aguardando o fornecedor; aprovação aguardando o conselho; pagamento aguardando a nota fiscal.',
+      cond: 'Morador esperando a chave do salão; prestador esperando liberação na portaria; portão quebrado esperando a decisão.' },
+    { t: 'Talento não utilizado', o: 'Conhecimento e ideias das pessoas que ninguém pergunta nem aproveita. Liga-se direto ao elo 1 da Cadeia Serviço-Lucro.',
+      adm: 'Assistente que sabe por que os boletos saem errados, mas não tem canal para dizer; gerente experiente usado só para apagar incêndio.',
+      cond: 'Porteiro da noite que sabe por que o portão trava; zelador que conhece cada registro do prédio e não é consultado na obra.' },
+    { t: 'Transporte', o: 'Mover documentos, informações ou materiais sem agregar nada. Hoje é sobretudo mensagem repassada.',
+      adm: 'O pedido passa pelo WhatsApp do zelador, pela síndica, pelo gerente e só então chega a quem resolve. Cada repasse perde informação.',
+      cond: 'Documentos levados da portaria ao escritório e de volta; material de limpeza comprado longe porque o fornecedor é "o de sempre".' },
+    { t: 'Inventário', o: 'Trabalho acumulado esperando ser processado: em serviços, o estoque é a fila de pendências.',
+      adm: 'Chamados abertos há mais de 30 dias; e-mails não lidos; contas a conferir no fim do mês, todas de uma vez.',
+      cond: 'Almoxarifado com produtos vencidos; pilhas de encomendas na portaria; lista de pequenos reparos que só cresce.' },
+    { t: 'Movimentação', o: 'Deslocamentos de pessoas que não agregam valor: andar, procurar, buscar.',
+      adm: 'Procurar o contrato do fornecedor em três pastas e dois e-mails; abrir quatro sistemas para responder a uma pergunta do síndico.',
+      cond: 'Zelador indo cinco vezes por dia à portaria buscar a chave da casa de máquinas; ronda sem rota definida.' },
+    { t: 'Excesso de processamento', o: 'Fazer mais do que o cliente valoriza: etapas, aprovações e controles que não mudam o resultado.',
+      adm: 'Três orçamentos e assinatura do conselho para uma compra de R$ 60; o mesmo dado digitado em duas planilhas e no sistema.',
+      cond: 'Livro de ocorrências em papel e no aplicativo; autorização por escrito para o mesmo prestador semanal.' }
+  ];
+
+  var wasteList = document.getElementById('waste-list');
+  if (wasteList) {
+    var wDetail = document.getElementById('waste-detail');
+    var wLevel = 'adm', wCur = 0;
+    var wBtns = document.querySelectorAll('#waste-levels button');
+    WASTE.forEach(function (w, i) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.innerHTML = '<span class="n">' + (i + 1) + '</span>' + w.t;
+      b.addEventListener('click', function () { wCur = i; wRender(); });
+      li.appendChild(b); wasteList.appendChild(li);
+    });
+    wBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        wLevel = btn.dataset.level;
+        wBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
+        wRender();
+      });
+    });
+    function wRender() {
+      wasteList.querySelectorAll('button').forEach(function (b, i) { b.setAttribute('aria-selected', i === wCur ? 'true' : 'false'); });
+      var w = WASTE[wCur];
+      wDetail.innerHTML = '<span class="eyebrow">Desperdício ' + (wCur + 1) + ' de 8</span>' +
+        '<h3 style="font-size:30px">' + w.t + '</h3><p class="narrow">' + w.o + '</p>' +
+        '<dl><dt>' + (wLevel === 'adm' ? 'Na administradora' : 'No condomínio') + '</dt><dd>' + (wLevel === 'adm' ? w.adm : w.cond) + '</dd></dl>';
+    }
+    wRender();
+  }
+
+  /* ---------- Calculadora de fluxo ---------- */
+  var CASE = [
+    { t: 'Morador avisa na portaria que o portão da garagem não fecha', w: 5, q: 14 },
+    { t: 'Zelador vê o caderno, verifica, fotografa e manda à síndica', w: 20, q: 6 },
+    { t: 'Síndica encaminha ao gerente de carteira', w: 5, q: 20 },
+    { t: 'Gerente pede três orçamentos', w: 30, q: 72 },
+    { t: 'Fornecedores visitam e enviam orçamentos', w: 90, q: 120 },
+    { t: 'Gerente monta comparativo e envia à síndica', w: 40, q: 30 },
+    { t: 'Síndica consulta o conselho e aprova', w: 20, q: 48 },
+    { t: 'Gerente agenda o serviço', w: 15, q: 60 },
+    { t: 'Fornecedor executa o conserto', w: 120, q: 0 },
+    { t: 'Síndica avisa no grupo dos moradores', w: 5, q: 0 }
+  ];
+  var BLANK = [{ t: '', w: 0, q: 0 }, { t: '', w: 0, q: 0 }, { t: '', w: 0, q: 0 }];
+  var FKEY = 'gos-aula2-fluxo';
+
+  var flowHost = document.getElementById('flow');
+  var steps = [];
+  if (flowHost) {
+    var savedFlow = store.get(FKEY);
+    steps = (savedFlow && savedFlow.length) ? savedFlow : CASE.map(function (s) { return Object.assign({}, s); });
+
+    function totals() {
+      var w = 0, q = 0, maxI = -1, maxQ = 0;
+      steps.forEach(function (s, i) {
+        var sw = Math.max(0, +s.w || 0), sq = Math.max(0, +s.q || 0);
+        w += sw; q += sq;
+        if (sq > maxQ) { maxQ = sq; maxI = i; }
+      });
+      var leadH = w / 60 + q;
+      return { workH: w / 60, waitH: q, leadH: leadH, pce: leadH > 0 ? (w / 60) / leadH : 0, maxI: maxI };
+    }
+
+    function paintFigures() {
+      var T = totals();
+      document.getElementById('f-lead').textContent = fmt(T.leadH / 24, 1) + ' dias';
+      document.getElementById('f-work').textContent = fmt(T.workH, 1) + ' h';
+      document.getElementById('f-pce').textContent = fmt(T.pce * 100, 1) + '%';
+      var maxLen = 0;
+      steps.forEach(function (s) { var len = (+s.w || 0) / 60 + (+s.q || 0); if (len > maxLen) maxLen = len; });
+      flowHost.querySelectorAll('.frow[data-i]').forEach(function (row) {
+        var i = +row.dataset.i, s = steps[i];
+        var wH = (+s.w || 0) / 60, qH = +s.q || 0;
+        var bar = row.querySelector('.bar');
+        var scale = maxLen > 0 ? 100 / maxLen : 0;
+        bar.innerHTML = '<span class="w" style="width:' + (wH * scale) + '%"></span><span class="q" style="width:' + (qH * scale) + '%"></span>';
+        bar.setAttribute('aria-label', 'Trabalho ' + fmt(wH, 1) + ' h, espera ' + fmt(qH, 0) + ' h');
+        row.classList.toggle('max', i === T.maxI);
+      });
+      var note = document.getElementById('flow-note');
+      if (T.leadH <= 0) { note.textContent = 'Preencha as etapas com o tempo de trabalho e a espera até a etapa seguinte.'; return; }
+      var maxS = T.maxI >= 0 ? steps[T.maxI] : null;
+      note.innerHTML = 'De cada 100 horas do pedido à solução, <strong>' + fmt(T.pce * 100, 1) + '</strong> são de trabalho e o resto é espera. ' +
+        (maxS ? 'A maior espera está depois de <strong>' + esc(maxS.t || 'etapa ' + (T.maxI + 1)) + '</strong> (' + fmt(+maxS.q, 0) + ' h). Comece por ela.' : '');
+    }
+
+    function renderFlow() {
+      var html = '<div class="frow head"><span>#</span><span>Etapa</span><span>Trabalho (min)</span><span>Espera até a próxima (h)</span><span>Trabalho × espera</span><span></span></div>';
+      steps.forEach(function (s, i) {
+        html += '<div class="frow" data-i="' + i + '">' +
+          '<span class="n">' + (i + 1) + '</span>' +
+          '<input class="t" type="text" id="st-' + i + '" aria-label="Etapa ' + (i + 1) + '" value="' + esc(s.t) + '" placeholder="Quem faz o quê">' +
+          '<span class="wk"><input type="number" min="0" step="1" id="sw-' + i + '" aria-label="Trabalho em minutos, etapa ' + (i + 1) + '" value="' + esc(s.w) + '"></span>' +
+          '<span class="wt"><input type="number" min="0" step="1" id="sq-' + i + '" aria-label="Espera em horas, etapa ' + (i + 1) + '" value="' + esc(s.q) + '"></span>' +
+          '<span class="bar" role="img"></span>' +
+          '<button type="button" class="del" aria-label="Remover etapa ' + (i + 1) + '" data-del="' + i + '">×</button>' +
+          '</div>';
+      });
+      flowHost.innerHTML = html;
+      paintFigures();
+    }
+
+    flowHost.addEventListener('input', function (e) {
+      var row = e.target.closest('.frow[data-i]'); if (!row) return;
+      var i = +row.dataset.i;
+      if (e.target.classList.contains('t')) steps[i].t = e.target.value;
+      else if (e.target.id.indexOf('sw-') === 0) steps[i].w = e.target.value;
+      else if (e.target.id.indexOf('sq-') === 0) steps[i].q = e.target.value;
+      store.set(FKEY, steps);
+      paintFigures();
+    });
+    flowHost.addEventListener('click', function (e) {
+      var d = e.target.closest('[data-del]'); if (!d) return;
+      if (steps.length <= 1) return;
+      steps.splice(+d.dataset.del, 1); store.set(FKEY, steps); renderFlow();
+    });
+    document.getElementById('flow-add').addEventListener('click', function () {
+      steps.push({ t: '', w: 0, q: 0 }); store.set(FKEY, steps); renderFlow();
+      var last = document.getElementById('st-' + (steps.length - 1)); if (last) last.focus();
+    });
+    document.getElementById('flow-case').addEventListener('click', function () {
+      steps = CASE.map(function (s) { return Object.assign({}, s); }); store.set(FKEY, steps); renderFlow();
+    });
+    document.getElementById('flow-mine').addEventListener('click', function () {
+      steps = BLANK.map(function (s) { return Object.assign({}, s); }); store.set(FKEY, steps); renderFlow();
+      document.getElementById('st-0').focus();
+    });
+    renderFlow();
+  }
+
+  /* ---------- Meu processo ---------- */
+  var form = document.getElementById('processo-form');
+  if (form) {
+    var PKEY = 'gos-aula2-processo';
+    var msg = document.getElementById('p-msg');
+    var checks = document.getElementById('p-waste');
+    WASTE.forEach(function (w, i) {
+      checks.insertAdjacentHTML('beforeend', '<label><input type="checkbox" name="desp" value="' + esc(w.t) + '" id="pw-' + i + '"> ' + esc(w.t) + '</label>');
+    });
+    var saved = store.get(PKEY) || {};
+    form.querySelectorAll('[name]').forEach(function (el) {
+      if (el.type === 'checkbox') el.checked = (saved.desp || []).indexOf(el.value) > -1;
+      else if (saved[el.name] != null) el.value = saved[el.name];
+    });
+    function collect() {
+      var d = { desp: [] };
+      form.querySelectorAll('[name]').forEach(function (el) {
+        if (el.type === 'checkbox') { if (el.checked) d.desp.push(el.value); }
+        else d[el.name] = el.value;
+      });
+      return d;
+    }
+    var t;
+    form.addEventListener('input', function () {
+      clearTimeout(t);
+      t = setTimeout(function () {
+        msg.textContent = store.set(PKEY, collect()) ? 'Salvo neste navegador.' : 'Não foi possível salvar neste navegador — exporte antes de sair.';
+      }, 400);
+    });
+    form.addEventListener('change', function () { store.set(PKEY, collect()); });
+
+    function asText() {
+      var d = collect(), L = [];
+      L.push('GESTÃO DE OPERAÇÕES E SERVIÇOS — AULA 2');
+      L.push('Melhoria de processo com Lean');
+      L.push('');
+      L.push('Processo: ' + (d.nome || '—'));
+      L.push('Cliente e o que ele considera valor: ' + (d.valor || '—'));
+      L.push('');
+      L.push('ESTADO ATUAL (etapa · trabalho em min · espera em h)');
+      steps.forEach(function (s, i) { L.push((i + 1) + '. ' + (s.t || '—') + ' · ' + (+s.w || 0) + ' min · ' + (+s.q || 0) + ' h'); });
+      L.push('Tempo total: ' + document.getElementById('f-lead').textContent + ' · trabalho: ' + document.getElementById('f-work').textContent + ' · eficiência do fluxo: ' + document.getElementById('f-pce').textContent);
+      L.push('');
+      L.push('Desperdícios encontrados: ' + (d.desp.length ? d.desp.join(', ') : '—'));
+      L.push('');
+      L.push('5 PORQUÊS — problema: ' + (d.prob || '—'));
+      for (var i = 1; i <= 5; i++) L.push('  Por quê ' + i + ': ' + (d['pq' + i] || '—'));
+      L.push('');
+      L.push('ESTADO FUTURO: ' + (d.futuro || '—'));
+      L.push('Ferramenta Lean usada: ' + (d.ferr || '—'));
+      L.push('Elo da Cadeia Serviço-Lucro que melhora: ' + (d.elo || '—'));
+      L.push('Termo VCAP: ' + (d.termo || '—'));
+      L.push('Indicador e meta em 90 dias: ' + (d.ind || '—'));
+      return L.join('\n');
+    }
+    document.getElementById('p-export').addEventListener('click', function () {
+      var blob = new Blob([asText()], { type: 'text/plain;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'aula2-processo-lean.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+    document.getElementById('p-copy').addEventListener('click', function () {
+      var txt = asText();
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { msg.textContent = 'Copiado. Cole no seu documento do trabalho.'; }, function () { msg.textContent = 'Não foi possível copiar; use Baixar .txt.'; });
+    });
+  }
+})();
