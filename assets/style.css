@@ -330,3 +330,17 @@ details.hint .hint-body ul { margin: 0; padding-left: 18px; }
 .howto b { display: block; color: var(--ink); font-size: 18px; margin-bottom: 4px; }
 .howto p { margin: 0; font-size: 16px; color: var(--ink-2); }
 .howto .ex { color: var(--ink); margin-top: 6px; }
+details.answer { margin-top: 8px; }
+details.answer summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--ok); list-style: none; display: inline-block; padding: 4px 0; }
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "+ "; }
+details.answer[open] summary::before { content: "− "; }
+details.answer .ans-body { margin-top: 6px; padding: 14px 16px; border-left: 3px solid var(--ok); background: var(--bg-2); }
+details.answer .ans-body p, details.answer .ans-body li { margin: 0 0 8px; color: var(--ink); font-size: 16px; }
+details.answer .ans-body p:last-child { margin-bottom: 0; }
+details.answer .ans-body ul { margin: 0 0 8px; padding-left: 18px; }
+details.answer table { min-width: 520px; font-size: 15px; margin: 4px 0 8px; }
+.bridge { margin-top: 40px; padding: 24px 0; border-top: 2px solid var(--ok); border-bottom: 1px solid var(--line); }
+.bridge .k { display: block; font: 700 12px/1.2 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ok); margin-bottom: 8px; }
+.bridge ol { margin: 8px 0 0; padding-left: 22px; }
+.bridge li { color: var(--ink); margin: 6px 0; }
