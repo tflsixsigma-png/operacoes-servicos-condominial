@@ -358,3 +358,19 @@ details.answer table { min-width: 520px; font-size: 15px; margin: 4px 0 8px; }
 .pce { font-size: 14px; color: var(--ink-2); line-height: 1.3; }
 .pce b { color: var(--accent); font-size: 16px; }
 .frow.max .pce b { color: var(--warn); }
+
+.kata-fig { margin: 24px 0 8px; }
+.kata-fig svg { width: 100%; height: auto; display: block; }
+.kata-fig figcaption { font-size: 15px; color: var(--ink-2); margin-top: 8px; max-width: 760px; }
+.kf-lab { font: 600 22px Inter, sans-serif; fill: var(--ink); }
+.kf-num { font: 800 48px 'Inter Tight', sans-serif; fill: var(--accent); }
+.kf-in { font: 700 22px Inter, sans-serif; fill: var(--bg); }
+.kf-out { font: 700 21px Inter, sans-serif; fill: var(--ink); }
+.kf-inv { font: 700 20px Inter, sans-serif; fill: var(--bg); }
+.kf-ico { font: 800 24px Inter, sans-serif; fill: var(--bg); }
+.kata-mob { display: none; }
+@media (max-width: 640px) {
+  .kata-fig { display: none; }
+  .kata-mob { display: block; margin: 20px 0 0; padding-left: 22px; }
+  .kata-mob li { color: var(--ink); margin: 6px 0; }
+}
