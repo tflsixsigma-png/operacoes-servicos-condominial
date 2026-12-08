@@ -98,6 +98,7 @@
 
   var flowHost = document.getElementById('flow');
   var steps = [];
+  var setSteps = function () {};
   if (flowHost) {
     var savedFlow = store.get(FKEY);
     steps = (savedFlow && savedFlow.length) ? savedFlow : CASE.map(function (s) { return Object.assign({}, s); });
@@ -186,6 +187,7 @@
       steps = BLANK.map(function (s) { return Object.assign({}, s); }); store.set(FKEY, steps); renderFlow();
       document.getElementById('st-0').focus();
     });
+    setSteps = function (arr) { steps = arr.map(function (x) { return Object.assign({}, x); }); store.set(FKEY, steps); renderFlow(); };
     renderFlow();
   }
 
@@ -219,6 +221,56 @@
       }, 400);
     });
     form.addEventListener('change', function () { store.set(PKEY, collect()); });
+
+    var EXAMPLE_STEPS = [
+      { t: 'Morador pede a reserva do salão ao porteiro, pelo WhatsApp', w: 3, q: 480 },
+      { t: 'Porteiro repassa ao zelador, que confere o caderno de reservas', w: 5, q: 720 },
+      { t: 'Zelador pergunta à síndica se pode liberar', w: 5, q: 1440 },
+      { t: 'Síndica pede ao gerente para checar se a unidade está em dia', w: 5, q: 1440 },
+      { t: 'Gerente consulta o financeiro e responde à síndica', w: 15, q: 720 },
+      { t: 'Síndica autoriza e avisa o zelador', w: 5, q: 480 },
+      { t: 'Zelador confirma ao morador e anota no caderno', w: 5, q: 0 }
+    ];
+    var EXAMPLE_FORM = {
+      nome: 'Da solicitação de reserva do salão de festas à confirmação ao morador',
+      valor: 'Morador: saber em poucas horas se a data está garantida, sem precisar cobrar ninguém. Síndica: não ser acionada para um caso simples.',
+      desp: ['Espera', 'Transporte', 'Excesso de processamento'],
+      prob: 'A confirmação da reserva do salão leva quase quatro dias.',
+      pq1: 'Porque o pedido passa por quatro pessoas antes de alguém decidir.',
+      pq2: 'Porque o zelador não pode confirmar a reserva sozinho.',
+      pq3: 'Porque antes é preciso saber se a unidade está em dia, e só o financeiro sabe.',
+      pq4: 'Porque a situação de pagamento das unidades não chega ao condomínio.',
+      pq5: 'Porque nunca se definiu quem libera o salão e com qual informação.',
+      futuro: '1. Morador pede a reserva num canal único (formulário ou aplicativo): 3 min. 2. A agenda e a situação de pagamento da unidade aparecem para o zelador, atualizadas pelo financeiro toda semana. 3. Zelador confirma no mesmo turno, seguindo uma regra escrita aprovada pela síndica: 5 min trabalhando, até 240 min parado. Tempo total esperado: até 4 horas.',
+      ferr: 'Trabalho padronizado',
+      elo: '4. Valor do serviço externo',
+      termo: 'A e P — o fluxo do trabalho também muda',
+      ind: 'Tempo da solicitação à confirmação: de cerca de 3,7 dias para até 4 horas'
+    };
+    function fill(d) {
+      form.querySelectorAll('[name]').forEach(function (el) {
+        if (el.type === 'checkbox') el.checked = (d.desp || []).indexOf(el.value) > -1;
+        else el.value = d[el.name] != null ? d[el.name] : '';
+      });
+      store.set(PKEY, collect());
+    }
+    function hasContent() {
+      var d = collect();
+      return d.desp.length > 0 || Object.keys(d).some(function (k) { return k !== 'desp' && String(d[k]).trim() !== ''; });
+    }
+    document.getElementById('p-example').addEventListener('click', function () {
+      if (hasContent() && !window.confirm('O exemplo vai substituir o que você preencheu no redesenho e na calculadora. Continuar?')) return;
+      setSteps(EXAMPLE_STEPS);
+      fill(EXAMPLE_FORM);
+      msg.textContent = 'Exemplo carregado. Veja a calculadora acima e o redesenho abaixo; depois clique em “Limpar” para fazer o seu.';
+      var fl = document.getElementById('fluxo'); if (fl) fl.scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('p-clear').addEventListener('click', function () {
+      if (hasContent() && !window.confirm('Apagar o redesenho e as etapas da calculadora?')) return;
+      setSteps([{ t: '', w: 0, q: 0 }, { t: '', w: 0, q: 0 }, { t: '', w: 0, q: 0 }]);
+      fill({});
+      msg.textContent = 'Tudo limpo. Comece pelas etapas na calculadora.';
+    });
 
     function asText() {
       var d = collect(), L = [];
