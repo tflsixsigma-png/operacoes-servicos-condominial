@@ -128,12 +128,16 @@
         (maxS ? 'Onde ele fica mais tempo parado: depois de <strong>' + esc(maxS.t || 'etapa ' + (T.maxI + 1)) + '</strong> (' + fmt(+maxS.q, 0) + ' h). Comece por aí.' : '');
     }
 
+    function fit(ta) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 2 + 'px'; }
+    var rt;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { flowHost.querySelectorAll('textarea.t').forEach(fit); }, 150); });
+
     function renderFlow() {
       var html = '<div class="frow head"><span>#</span><span>Etapa<small>quem faz o quê</small></span><span>Trabalhando<small>minutos em que alguém faz algo no pedido</small></span><span>Parado depois<small>horas até a próxima etapa começar</small></span><span>Onde vai o tempo</span><span></span></div>';
       steps.forEach(function (s, i) {
         html += '<div class="frow" data-i="' + i + '">' +
           '<span class="n">' + (i + 1) + '</span>' +
-          '<input class="t" type="text" id="st-' + i + '" aria-label="Etapa ' + (i + 1) + '" value="' + esc(s.t) + '" placeholder="Quem faz o quê">' +
+          '<textarea class="t" rows="1" id="st-' + i + '" aria-label="Etapa ' + (i + 1) + '" placeholder="Quem faz o quê">' + esc(s.t) + '</textarea>' +
           '<span class="wk"><input type="number" min="0" step="1" id="sw-' + i + '" aria-label="Tempo trabalhando, em minutos, etapa ' + (i + 1) + '" value="' + esc(s.w) + '"></span>' +
           '<span class="wt"><input type="number" min="0" step="1" id="sq-' + i + '" aria-label="Tempo parado depois desta etapa, em horas, etapa ' + (i + 1) + '" value="' + esc(s.q) + '"></span>' +
           '<span class="bar" role="img"></span>' +
@@ -141,13 +145,14 @@
           '</div>';
       });
       flowHost.innerHTML = html;
+      flowHost.querySelectorAll('textarea.t').forEach(fit);
       paintFigures();
     }
 
     flowHost.addEventListener('input', function (e) {
       var row = e.target.closest('.frow[data-i]'); if (!row) return;
       var i = +row.dataset.i;
-      if (e.target.classList.contains('t')) steps[i].t = e.target.value;
+      if (e.target.classList.contains('t')) { steps[i].t = e.target.value; fit(e.target); }
       else if (e.target.id.indexOf('sw-') === 0) steps[i].w = e.target.value;
       else if (e.target.id.indexOf('sq-') === 0) steps[i].q = e.target.value;
       store.set(FKEY, steps);
