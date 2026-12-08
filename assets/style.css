@@ -290,7 +290,7 @@ footer p { color: var(--ink-2); margin: 4px 0; }
   .frow .n { grid-area: n; } .frow .t { grid-area: t; } .frow .wk { grid-area: w; } .frow .wt { grid-area: q; } .frow .barbox { grid-area: b; } .frow .del { grid-area: d; }
   .frow .wk, .frow .wt { display: grid; grid-template-columns: 1fr 96px; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); }
   .frow .wk::before { content: "Trabalhando (min)"; white-space: nowrap; }
-  .frow .wt::before { content: "Parado depois (h)"; white-space: nowrap; }
+  .frow .wt::before { content: "Parado depois (min)"; white-space: nowrap; }
   .frow.head { display: none; }
 }
 .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(14em, 1fr)); gap: 8px 20px; }
@@ -374,3 +374,6 @@ details.answer table { min-width: 520px; font-size: 15px; margin: 4px 0 8px; }
   .kata-mob { display: block; margin: 20px 0 0; padding-left: 22px; }
   .kata-mob li { color: var(--ink); margin: 6px 0; }
 }
+
+.flow-figs .eq { display: block; font-style: normal; color: var(--ink); font-weight: 600; }
+.flow-figs b { font-size: clamp(32px, 4.6vw, 56px); }

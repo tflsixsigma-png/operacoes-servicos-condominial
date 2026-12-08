@@ -156,14 +156,14 @@
     <p class="lede narrow">Todo pedido passa o tempo em dois estados: alguém está trabalhando nele, ou ele está parado esperando a próxima pessoa. Medir os dois mostra onde o tempo realmente vai.</p>
     <div class="howto">
       <div><b>Tempo trabalhando</b><p>Os minutos em que alguém está de fato fazendo algo no pedido.</p><p class="ex">Ex.: o zelador leva 20 min para verificar o portão e fotografar.</p></div>
-      <div><b>Tempo parado depois</b><p>As horas em que o pedido fica esperando até a próxima etapa começar.</p><p class="ex">Ex.: a foto fica 6 h no WhatsApp até a síndica ver.</p></div>
-      <div><b>Eficiência do fluxo</b><p>A parte do tempo em que alguém está trabalhando no pedido: tempo trabalhando ÷ (trabalhando + parado). A calculadora mostra esse número para cada etapa e para o processo inteiro. Em serviços administrativos, costuma ficar abaixo de 10%.</p><p class="ex">Ex.: etapa 2 tem 20 min trabalhando e 6 h parado → 20 min ÷ 6 h 20 min = 5,3%.</p></div>
+      <div><b>Tempo parado depois</b><p>Os minutos em que o pedido fica esperando até a próxima etapa começar.</p><p class="ex">Ex.: a foto fica 360 min (6 horas) no WhatsApp até a síndica ver.</p></div>
+      <div><b>Eficiência do fluxo</b><p>A parte do tempo em que alguém está trabalhando no pedido: tempo trabalhando ÷ (trabalhando + parado). A calculadora mostra esse número para cada etapa e para o processo inteiro. Em serviços administrativos, costuma ficar abaixo de 10%.</p><p class="ex">Ex.: etapa 2 tem 20 min trabalhando e 360 min parado → 20 ÷ (20 + 360) = 5,3%.</p></div>
     </div>
     <p class="narrow" style="margin-top:20px">A calculadora abre com o caso da aula. Edite à vontade ou comece o seu processo.</p>
 
     <div class="flow-figs" aria-live="polite">
-      <div><b id="f-lead">—</b><span>tempo total, do pedido à solução</span></div>
-      <div><b id="f-work">—</b><span>trabalhando, somando todas as etapas</span></div>
+      <div><b id="f-lead">—</b><span>tempo total, do pedido à solução <em id="f-lead-eq" class="eq"></em></span></div>
+      <div><b id="f-work">—</b><span>trabalhando, somando todas as etapas <em id="f-work-eq" class="eq"></em></span></div>
       <div><b id="f-pce" class="hl">—</b><span>eficiência do fluxo: tempo trabalhando ÷ tempo total</span></div>
     </div>
     <div class="flow-legend"><span><i class="k-work"></i>Trabalhando</span><span><i class="k-wait"></i>Parado, esperando a próxima etapa</span><span>Contorno amarelo: onde o pedido fica mais tempo parado</span></div>
@@ -175,7 +175,7 @@
       <button class="btn" type="button" id="flow-case">Carregar o caso</button>
       <button class="btn btn-primary" type="button" id="flow-mine">Começar o meu processo</button>
     </div>
-    <p class="note" style="margin-top:12px">Tempo total = tempo trabalhando + tempo parado, em horas corridas (noites e fins de semana contam). O que você digitar fica salvo neste navegador.</p>
+    <p class="note" style="margin-top:12px">Tempo total = tempo trabalhando + tempo parado, tudo em minutos corridos (noites e fins de semana contam). Para converter: 1 hora = 60 min; 1 dia = 1.440 min. O que você digitar fica salvo neste navegador.</p>
   </div>
 </section>
 
@@ -271,7 +271,7 @@
       <li><div>
         <span class="qc">Eficiência do fluxo · <a href="#fluxo">seção 05</a></span>
         <h3>Onde estão os 15 dias?</h3>
-        <p class="how">Na calculadora, clique em “Carregar o caso”. Encontre as duas etapas depois das quais o pedido fica mais tempo parado e some essas horas.</p>
+        <p class="how">Na calculadora, clique em “Carregar o caso”. Encontre as duas etapas depois das quais o pedido fica mais tempo parado e some esses minutos.</p>
         <details class="hint"><summary>Dica</summary><div class="hint-body">
           <p>Em cada barra, a parte vermelha é o tempo parado. A maior vem com contorno amarelo. Compare a soma das duas maiores com o tempo total no alto da calculadora: é mais ou menos da metade?</p>
         </div></details>
@@ -294,7 +294,7 @@
       </div></li>
       <li><div>
         <span class="qc">Fluxo e ferramentas · <a href="#principios">02</a> e <a href="#ferramentas">06</a></span>
-        <h3>Redesenhe o processo para 72 horas.</h3>
+        <h3>Redesenhe o processo para 72 horas (4.320 min).</h3>
         <p class="how">Na calculadora, edite, junte ou apague etapas até ficar com no máximo seis. Ajuste os tempos e veja o novo total.</p>
         <details class="hint"><summary>Dica</summary><div class="hint-body">
           <p>Três perguntas ajudam:</p>
@@ -327,7 +327,7 @@
       <div><span class="k">Entrega</span><p>Parte 3 do trabalho final. O .txt exportado já traz as etapas e os números da calculadora.</p></div>
     </div>
     <details class="hint"><summary>Dica: não sabe os tempos exatos?</summary><div class="hint-body">
-      <p>Use estimativas honestas e diga isso no trabalho. O que importa é a ordem de grandeza: minutos trabalhando contra horas ou dias parado.</p>
+      <p>Use estimativas honestas e diga isso no trabalho. O que importa é a ordem de grandeza: minutos trabalhando contra centenas ou milhares de minutos parado.</p>
     </div></details>
 
     <form id="processo-form" autocomplete="off" onsubmit="return false">

@@ -12,7 +12,7 @@
     });
   }
   function pctTxt(p) { return p >= 99.95 ? '100%' : (p > 0 && p < 0.1 ? 'menos de 0,1%' : fmt(p, 1) + '%'); }
-  function durTxt(h) { return h < 1 ? fmt(h * 60, 0) + ' min' : fmt(h, 1) + ' h'; }
+  function eqTxt(m) { return m < 60 ? fmt(m, 0) + ' min' : (m < 1440 ? fmt(m / 60, 1) + ' horas' : fmt(m / 1440, 1) + ' dias corridos'); }
   function fmt(n, d) { return Number(n).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d }); }
 
   /* ---------- Os 8 desperdícios ---------- */
@@ -76,19 +76,25 @@
 
   /* ---------- Calculadora de fluxo ---------- */
   var CASE = [
-    { t: 'Morador avisa na portaria que o portão da garagem não fecha', w: 5, q: 14 },
-    { t: 'Zelador vê o caderno, verifica, fotografa e manda à síndica', w: 20, q: 6 },
-    { t: 'Síndica encaminha ao gerente de carteira', w: 5, q: 20 },
-    { t: 'Gerente pede três orçamentos', w: 30, q: 72 },
-    { t: 'Fornecedores visitam e enviam orçamentos', w: 90, q: 120 },
-    { t: 'Gerente monta comparativo e envia à síndica', w: 40, q: 30 },
-    { t: 'Síndica consulta o conselho e aprova', w: 20, q: 48 },
-    { t: 'Gerente agenda o serviço', w: 15, q: 60 },
+    { t: 'Morador avisa na portaria que o portão da garagem não fecha', w: 5, q: 840 },
+    { t: 'Zelador vê o caderno, verifica, fotografa e manda à síndica', w: 20, q: 360 },
+    { t: 'Síndica encaminha ao gerente de carteira', w: 5, q: 1200 },
+    { t: 'Gerente pede três orçamentos', w: 30, q: 4320 },
+    { t: 'Fornecedores visitam e enviam orçamentos', w: 90, q: 7200 },
+    { t: 'Gerente monta comparativo e envia à síndica', w: 40, q: 1800 },
+    { t: 'Síndica consulta o conselho e aprova', w: 20, q: 2880 },
+    { t: 'Gerente agenda o serviço', w: 15, q: 3600 },
     { t: 'Fornecedor executa o conserto', w: 120, q: 0 },
     { t: 'Síndica avisa no grupo dos moradores', w: 5, q: 0 }
   ];
   var BLANK = [{ t: '', w: 0, q: 0 }, { t: '', w: 0, q: 0 }, { t: '', w: 0, q: 0 }];
-  var FKEY = 'gos-aula2-fluxo';
+  var FKEY = 'gos-aula2-fluxo-min';
+  (function migrate() {
+    var old = store.get('gos-aula2-fluxo');
+    if (old && old.length && !store.get(FKEY)) {
+      store.set(FKEY, old.map(function (s) { return { t: s.t, w: s.w, q: Math.round((+s.q || 0) * 60) }; }));
+    }
+  })();
 
   var flowHost = document.getElementById('flow');
   var steps = [];
@@ -103,33 +109,35 @@
         w += sw; q += sq;
         if (sq > maxQ) { maxQ = sq; maxI = i; }
       });
-      var leadH = w / 60 + q;
-      return { workH: w / 60, waitH: q, leadH: leadH, pce: leadH > 0 ? (w / 60) / leadH : 0, maxI: maxI };
+      var lead = w + q;
+      return { work: w, wait: q, lead: lead, pce: lead > 0 ? w / lead : 0, maxI: maxI };
     }
 
     function paintFigures() {
       var T = totals();
-      document.getElementById('f-lead').textContent = fmt(T.leadH / 24, 1) + ' dias';
-      document.getElementById('f-work').textContent = fmt(T.workH, 1) + ' h';
+      document.getElementById('f-lead').textContent = fmt(T.lead, 0) + ' min';
+      document.getElementById('f-lead-eq').textContent = T.lead > 0 ? '≈ ' + eqTxt(T.lead) : '';
+      document.getElementById('f-work').textContent = fmt(T.work, 0) + ' min';
+      document.getElementById('f-work-eq').textContent = T.work > 0 ? '≈ ' + eqTxt(T.work) : '';
       document.getElementById('f-pce').textContent = fmt(T.pce * 100, 1) + '%';
       var maxLen = 0;
-      steps.forEach(function (s) { var len = (+s.w || 0) / 60 + (+s.q || 0); if (len > maxLen) maxLen = len; });
+      steps.forEach(function (s) { var len = (+s.w || 0) + (+s.q || 0); if (len > maxLen) maxLen = len; });
       flowHost.querySelectorAll('.frow[data-i]').forEach(function (row) {
         var i = +row.dataset.i, s = steps[i];
-        var wH = (+s.w || 0) / 60, qH = +s.q || 0;
+        var wH = +s.w || 0, qH = +s.q || 0;
         var bar = row.querySelector('.bar');
         var scale = maxLen > 0 ? 100 / maxLen : 0;
         bar.innerHTML = '<span class="w" style="width:' + (wH * scale) + '%"></span><span class="q" style="width:' + (qH * scale) + '%"></span>';
-        bar.setAttribute('aria-label', 'Trabalhando ' + fmt(wH, 1) + ' h, parado ' + fmt(qH, 0) + ' h');
+        bar.setAttribute('aria-label', 'Trabalhando ' + fmt(wH, 0) + ' min, parado ' + fmt(qH, 0) + ' min');
         row.classList.toggle('max', i === T.maxI);
         var tot = wH + qH, pe = tot > 0 ? wH / tot * 100 : 0;
-        row.querySelector('.pce').innerHTML = tot > 0 ? '<b>' + pctTxt(pe) + '</b> trabalhando · ' + fmt(+s.w || 0, 0) + ' min de ' + durTxt(tot) : 'Preencha os tempos';
+        row.querySelector('.pce').innerHTML = tot > 0 ? '<b>' + pctTxt(pe) + '</b> trabalhando · ' + fmt(wH, 0) + ' min de ' + fmt(tot, 0) + ' min' : 'Preencha os tempos';
       });
       var note = document.getElementById('flow-note');
-      if (T.leadH <= 0) { note.textContent = 'Preencha cada etapa com o tempo trabalhando e o tempo parado até a etapa seguinte começar.'; return; }
+      if (T.lead <= 0) { note.textContent = 'Preencha cada etapa com o tempo trabalhando e o tempo parado até a etapa seguinte começar.'; return; }
       var maxS = T.maxI >= 0 ? steps[T.maxI] : null;
       note.innerHTML = 'Em <strong>' + fmt(T.pce * 100, 1) + '%</strong> do tempo total alguém está trabalhando no pedido; no resto, ele está parado. ' +
-        (maxS ? 'Onde ele fica mais tempo parado: depois de <strong>' + esc(maxS.t || 'etapa ' + (T.maxI + 1)) + '</strong> (' + fmt(+maxS.q, 0) + ' h). Comece por aí.' : '');
+        (maxS ? 'Onde ele fica mais tempo parado: depois de <strong>' + esc(maxS.t || 'etapa ' + (T.maxI + 1)) + '</strong> (' + fmt(+maxS.q, 0) + ' min). Comece por aí.' : '');
     }
 
     function fit(ta) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 2 + 'px'; }
@@ -137,13 +145,13 @@
     window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { flowHost.querySelectorAll('textarea.t').forEach(fit); }, 150); });
 
     function renderFlow() {
-      var html = '<div class="frow head"><span>#</span><span>Etapa<small>quem faz o quê</small></span><span>Trabalhando<small>minutos em que alguém faz algo no pedido</small></span><span>Parado depois<small>horas até a próxima etapa começar</small></span><span>Eficiência da etapa<small>trabalhando ÷ (trabalhando + parado)</small></span><span></span></div>';
+      var html = '<div class="frow head"><span>#</span><span>Etapa<small>quem faz o quê</small></span><span>Trabalhando<small>minutos em que alguém faz algo no pedido</small></span><span>Parado depois<small>minutos até a próxima etapa começar</small></span><span>Eficiência da etapa<small>trabalhando ÷ (trabalhando + parado)</small></span><span></span></div>';
       steps.forEach(function (s, i) {
         html += '<div class="frow" data-i="' + i + '">' +
           '<span class="n">' + (i + 1) + '</span>' +
           '<textarea class="t" rows="1" id="st-' + i + '" aria-label="Etapa ' + (i + 1) + '" placeholder="Quem faz o quê">' + esc(s.t) + '</textarea>' +
           '<span class="wk"><input type="number" min="0" step="1" id="sw-' + i + '" aria-label="Tempo trabalhando, em minutos, etapa ' + (i + 1) + '" value="' + esc(s.w) + '"></span>' +
-          '<span class="wt"><input type="number" min="0" step="1" id="sq-' + i + '" aria-label="Tempo parado depois desta etapa, em horas, etapa ' + (i + 1) + '" value="' + esc(s.q) + '"></span>' +
+          '<span class="wt"><input type="number" min="0" step="1" id="sq-' + i + '" aria-label="Tempo parado depois desta etapa, em minutos, etapa ' + (i + 1) + '" value="' + esc(s.q) + '"></span>' +
           '<div class="barbox"><span class="bar" role="img"></span><span class="pce"></span></div>' +
           '<button type="button" class="del" aria-label="Remover etapa ' + (i + 1) + '" data-del="' + i + '">×</button>' +
           '</div>';
@@ -220,8 +228,8 @@
       L.push('Processo: ' + (d.nome || '—'));
       L.push('Cliente e o que ele considera valor: ' + (d.valor || '—'));
       L.push('');
-      L.push('ESTADO ATUAL (etapa · tempo trabalhando em min · tempo parado depois, em h)');
-      steps.forEach(function (s, i) { var wH = (+s.w || 0) / 60, tot = wH + (+s.q || 0); L.push((i + 1) + '. ' + (s.t || '—') + ' · ' + (+s.w || 0) + ' min · ' + (+s.q || 0) + ' h · eficiência da etapa ' + (tot > 0 ? pctTxt(wH / tot * 100) : '—')); });
+      L.push('O PROCESSO COMO É HOJE (etapa · tempo trabalhando, em min · tempo parado depois, em min)');
+      steps.forEach(function (s, i) { var wH = +s.w || 0, tot = wH + (+s.q || 0); L.push((i + 1) + '. ' + (s.t || '—') + ' · ' + (+s.w || 0) + ' min · ' + (+s.q || 0) + ' min · eficiência da etapa ' + (tot > 0 ? pctTxt(wH / tot * 100) : '—')); });
       L.push('Tempo total: ' + document.getElementById('f-lead').textContent + ' · trabalhando: ' + document.getElementById('f-work').textContent + ' · eficiência do fluxo: ' + document.getElementById('f-pce').textContent);
       L.push('');
       L.push('Desperdícios encontrados: ' + (d.desp.length ? d.desp.join(', ') : '—'));
